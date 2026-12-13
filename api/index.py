@@ -278,7 +278,7 @@ def app_notes():
         notesd = notes_to_dict(notes.get())
         notesj = escape(json.dumps(notesd))
         if request.MOBILE:
-            return render_template('mobile_notes.html', user=user, notesj=notesj)
+            return render_template('mobile_notes.html', user=user, notes=notesd, notesj=notesj)
         return render_template('notes.html', user=user, notes=notesd, notesj=notesj)
     elif request.method == 'POST':
         notesd = request.json

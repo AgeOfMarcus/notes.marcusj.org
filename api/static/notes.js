@@ -146,11 +146,7 @@ function newNote() {
 function toggleAutosave() {
     li = document.getElementById('savetoggle');
 
-    if (li.className == 'nav active') {
-        li.className = 'nav';
-    } else {
-        li.className = 'nav active';
-    }
+    li.classList.toggle('active');
 }
 
 function deleteNote() {
@@ -170,7 +166,7 @@ function deleteNote() {
 }
 
 function checksave() {
-    return document.getElementById('savetoggle').className == 'nav active';
+    return document.getElementById('savetoggle').classList.contains('active');
 }
 
 function updateContent() {
