@@ -5,6 +5,7 @@ from flask import (
     session, 
     redirect,
     jsonify,
+    g,
 )
 from flask_mobility import Mobility # detect mobile browsers
 from flask_cors import CORS
@@ -277,7 +278,7 @@ def app_notes():
     if request.method == 'GET':
         notesd = notes_to_dict(notes.get())
         notesj = escape(json.dumps(notesd))
-        if request.MOBILE:
+        if g.is_mobile:
             return render_template('mobile_notes.html', user=user, notes=notesd, notesj=notesj)
         return render_template('notes.html', user=user, notes=notesd, notesj=notesj)
     elif request.method == 'POST':
